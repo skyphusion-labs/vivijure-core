@@ -72,3 +72,13 @@ clone, the path CI uses, which `.gitignore` ignores. Neither needs a shared, uns
 That is the same `verdict()` the PR job uses, fed the staged, unstaged, and untracked paths, so a
 dirty `src/` with no fragment fails locally instead of only after the fragment exists. A clean tree
 does not fail, and neither does a docs-only or `RELEASES.md`-only change.
+
+### Merging
+
+- `main` merges through a GitHub merge queue (squash). When your PR is approved and green,
+  use "Merge when ready" (add it to the queue).
+- Do not rebase or update an approved PR just to bring it up to date. The queue tests it on
+  the latest `main`.
+- The required checks (`ci`, `coverage` and `consumer-cf`) run twice: on the PR, and on the queue's merge
+  group. If a merge group fails, it leaves the queue and `main` does not change.
+- An approval is required at the PR's head. A push after approval needs a new approval.
