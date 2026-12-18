@@ -81,4 +81,5 @@ does not fail, and neither does a docs-only or `RELEASES.md`-only change.
   the latest `main`.
 - The required checks (`ci`, `coverage` and `consumer-cf`) run twice: on the PR, and on the queue's merge
   group. If a merge group fails, it leaves the queue and `main` does not change.
+- The required checks also include `codeql-gate / gate`, which reads the CodeQL analysis of the exact commit being merged (the pull request merge commit, or the merge queue group commit).
 - An approval is required at the PR's head. A push after approval needs a new approval.
